@@ -1,0 +1,31 @@
+Subject: Advanced Lunar Autonomy System for ISRU and Habitat Deployment
+
+Dear GRU Space Team,
+
+I hope this message finds you well. I am reaching out to introduce a cutting-edge mission-level autonomy and safety system that aligns directly with your lunar operations objectives.
+
+Our team has developed the GRU Lunar Autonomy System—a comprehensive solution specifically designed for lunar in-situ resource utilization (ISRU) and habitat deployment operations. This system addresses the critical challenges your missions will face during extended communication blackouts with Earth.
+
+Key capabilities include:
+
+• Evidence-driven decision making with real-time sensor integration
+• Monotonic state machines for ISRU and habitat deployment ensuring irreversible progress
+• Robust safety validation that prioritizes rejection over unsafe execution
+• Autonomous operation during Earth-Moon communication delays
+• Seamless ROS 2 integration for existing robotic platforms
+
+The system is built with Rust for safety-critical logic and Python for ROS 2 integration, providing both the reliability needed for lunar operations and compatibility with existing robotic systems. Our architecture ensures every irreversible action undergoes stringent safety validation with clear justification.
+
+What sets our solution apart is its ability to operate autonomously during communication blackouts while maintaining mission integrity. The system has been validated through comprehensive testing and is ready for integration with your mission architecture.
+
+We would welcome the opportunity to discuss how this autonomy system can accelerate your lunar mission timelines while enhancing safety protocols. Our team has extensive experience in space systems and understands the unique challenges of lunar operations.
+
+I have attached a detailed technical white paper outlining the system architecture, safety protocols, and integration capabilities. The system is production-ready and can be adapted to your specific mission parameters.
+
+Would you be available for a technical discussion in the coming weeks? I believe our autonomy system could significantly advance your lunar operations capabilities.
+
+Best regards,
+
+[Your Name]
+Lunar Autonomy Systems Team
+[Contact Information]

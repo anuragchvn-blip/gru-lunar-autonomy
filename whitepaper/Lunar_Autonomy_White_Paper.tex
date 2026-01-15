@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{abstract}
+
+% Page setup
+\geometry{margin=1in}
+
+% Colors
+\definecolor{titlecolor}{RGB}{0, 51, 102}
+\definecolor{sectioncolor}{RGB}{0, 102, 153}
+\definecolor{accentcolor}{RGB}{102, 153, 204}
+
+% Title page setup
+\renewcommand{\maketitle}{
+  \begin{titlepage}
+    \centering
+    \vspace{1cm}
+    {\LARGE\bfseries\color{titlecolor} Mission-Level Autonomy and Safety Layer for Lunar ISRU and Habitat Deployment\par}
+    \vspace{0.5cm}
+    {\Large\itshape A Technical White Paper\par}
+    \vspace{2cm}
+    
+    \begin{center}
+    \begin{tabular}{c}
+      \toprule
+      \textbf{GRU Lunar Autonomy System} \\
+      \midrule
+      Version 1.0 \\
+      Technical Report \\
+      \bottomrule
+    \end{tabular}
+    \end{center}
+    
+    \vspace{3cm}
+    {\large \textbf{Authors:} Lunar Autonomy Team\par}
+    \vspace{0.5cm}
+    {\large \today\par}
+    
+    \vfill
+    \includegraphics[width=0.3\textwidth]{../assets/logo.png} % Placeholder - would include actual logo if available
+    
+    \vspace{1cm}
+    {\large \textbf{Executive Summary}\par}
+    \vspace{0.3cm}
+    {\parbox{0.8\textwidth}{\centering
+    A mission-level autonomy and safety layer designed for lunar ISRU and habitat deployment operations, 
+    featuring evidence-driven decision making, monotonic state machines, and robust safety validation.
+    \par}}
+  \end{titlepage}
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=cyan,
+}
+
+\title{\textbf{Mission-Level Autonomy and Safety Layer for Lunar ISRU and Habitat Deployment}}
+\author{Lunar Autonomy Team}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{\textcolor{sectioncolor}{Executive Summary}}
+
+The GRU Lunar Autonomy System represents a cutting-edge mission-level autonomy and safety layer specifically designed for lunar in-situ resource utilization (ISRU) and habitat deployment operations. This system implements a correctness, safety, and decision layer that is evidence-driven, state-machine based, and operates during communication blackouts with Earth.
+
+The system models ISRU and habitat deployment as monotonic state machines, enforces irreversible actions explicitly, gates ROS actions based on current state, sensor confidence, and safety constraints, prefers rejection over unsafe execution, and ensures every irreversible action has a clear justification. Implemented primarily in Rust for safety and correctness, with Python ROS 2 nodes for robotics middleware integration.
+
+\section{\textcolor{sectioncolor}{Introduction and Problem Statement}}
+
+Long-duration lunar missions face significant challenges including communication delays with Earth (up to 1.3 seconds each way), extended periods of communication blackouts during lunar eclipses or terrain occlusion, harsh environmental conditions, and the need for autonomous decision-making in critical operations. Traditional Earth-controlled operations are insufficient for the dynamic and unpredictable lunar environment.
+
+Current approaches lack the integrated safety validation, evidence-driven decision making, and monotonic state progression necessary for reliable autonomous operations during communication blackouts. The need for a robust, safety-first autonomy system that can operate independently while maintaining mission integrity is paramount for successful lunar ISRU and habitat deployment.
+
+\section{\textcolor{sectioncolor}{System Architecture}}
+
+\subsection{Core Components}
+
+The system is composed of several interconnected modules:
+
+\begin{itemize}
+\item \textbf{Data Models}: Standardized representations for state, evidence, and decision structures that ensure consistency across all system components.
+
+\item \textbf{Gating Logic}: ISRU and habitat deployment task evaluation systems that validate actions against safety constraints before execution.
+
+\item \textbf{Autonomy Engine}: The central coordination and decision-making component that integrates all subsystems and provides the primary autonomy functions.
+
+\item \textbf{State Machines}: Monotonic state machines that ensure irreversible progress in mission phases, preventing unsafe state regressions.
+
+\item \textbf{Validation}: Comprehensive safety constraint and protocol validation systems that enforce mission parameters and safety requirements.
+\end{itemize}
+
+\subsection{Technology Stack}
+
+\begin{itemize}
+\item \textbf{Rust}: Used for autonomy, safety, and correctness logic due to its memory safety guarantees and zero-cost abstractions, ensuring reliable operation in critical systems.
+
+\item \textbf{ROS 2}: Robotic middleware providing standardized communication protocols between robotic systems and the autonomy layer.
+
+\item \textbf{Python}: Used for ROS 2 integration nodes, enabling seamless communication with existing robotic platforms and mission control systems.
+\end{itemize}
+
+\section{\textcolor{sectioncolor}{Key Features}}
+
+\subsection{Monotonic State Machines}
+
+The system implements monotonic state machines for both ISRU and habitat deployment processes. This ensures that mission phases only progress forward, preventing unsafe regressions that could jeopardize mission success. Each state transition is validated against safety constraints and environmental conditions.
+
+\subsection{Evidence-Based Decision Making}
+
+Decisions are based on real-time sensor data and confidence metrics. The system incorporates uncertainty quantification and probabilistic reasoning to make informed decisions under uncertain conditions typical of lunar environments.
+
+\subsection{Safety-First Approach}
+
+The system employs a conservative decision-making philosophy that prefers rejection over potentially unsafe execution. All irreversible actions undergo extensive safety validation before approval.
+
+\subsection{Communication Blackout Handling}
+
+Designed specifically to operate independently during Earth-Moon communication gaps, the system maintains mission continuity through autonomous decision-making capabilities while preserving mission state integrity.
+
+\subsection{Irreversible Action Enforcement}
+
+Explicit validation mechanisms ensure that irreversible operations meet stringent safety criteria and have clear justifications before execution, preventing costly mistakes during critical phases.
+
+\section{\textcolor{sectioncolor}{Mission Phase Management}}
+
+\subsection{Site Survey Phase}
+
+Initial deployment and site characterization phase focusing on environmental assessment, resource identification, and hazard detection. The system validates that the selected site meets all safety requirements for subsequent phases.
+
+\subsection{ISRU Operations Phase}
+
+In-situ resource utilization phase where the system manages excavation, processing, and storage operations. Safety constraints include terrain stability for excavation, radiation exposure limits during operations, and resource quality verification.
+
+\subsection{Habitat Deployment Phase}
+
+Construction and deployment of habitable structures with emphasis on structural integrity, environmental protection, and life support system installation. The system validates foundation stability, atmospheric sealing, and utility connections.
+
+\subsection{Operations Phase}
+
+Ongoing maintenance and operational activities with continuous monitoring of system health, resource utilization, and environmental conditions.
+
+\subsection{Emergency Phase}
+
+Automated response protocols for emergency situations, including safe shutdown procedures, hazard mitigation, and communication restoration protocols.
+
+\section{\textcolor{sectioncolor}{Safety Constraints}}
+
+\subsection{Environmental Constraints}
+
+The system enforces various environmental safety constraints including temperature limits, radiation exposure thresholds, dust density restrictions, and terrain stability requirements. These constraints are continuously monitored and validated against real-time sensor data.
+
+\subsection{Resource Constraints}
+
+Critical resource availability is validated before approving operations, including power reserves, consumables, and processed materials necessary for mission continuation.
+
+\subsection{Distance and Proximity Constraints}
+
+Geometric constraints prevent operations in hazardous proximity to identified hazards, maintain safe distances between simultaneous operations, and ensure adequate escape routes for mobile platforms.
+
+\subsection{Equipment Operational Constraints}
+
+System health monitoring ensures all required equipment is operational within specified parameters before authorizing operations that depend on specific subsystems.
+
+\subsection{Communication Constraints}
+
+Required communication capabilities are verified before approving operations that depend on specific communication windows or data transmission capabilities.
+
+\section{\textcolor{sectioncolor}{ROS 2 Integration}}
+
+\subsection{Python ROS 2 Nodes}
+
+The system provides Python ROS 2 nodes that interface between the Rust autonomy system and robotic systems:
+
+\begin{itemize}
+\item \textbf{autonomy\_interface.py}: Main autonomy coordination node managing decision requests and responses
+\item \textbf{isru\_controller.py}: ISRU operations controller managing excavation and processing workflows
+\item \textbf{habitat\_controller.py}: Habitat deployment controller overseeing construction and assembly operations
+\end{itemize}
+
+These nodes provide standardized interfaces that enable seamless integration with existing robotic platforms and mission architectures.
+
+\subsection{Communication Protocols}
+
+Standardized ROS 2 message types and services facilitate communication between the autonomy system and robotic platforms, ensuring interoperability with existing lunar mission architectures.
+
+\section{\textcolor{sectioncolor}{Design Principles}}
+
+\subsection{Correctness}
+
+The system employs strong typing, deterministic behavior, and formal verification techniques where possible to ensure reliable operation in critical mission scenarios.
+
+\subsection{Safety}
+
+Conservative decision-making with explicit safety checks forms the foundation of all system operations, prioritizing mission safety over aggressive timeline optimization.
+
+\subsection{Evidence-Driven}
+
+All decisions are based on sensor data and confidence metrics, incorporating uncertainty quantification to enable informed decision-making under challenging conditions.
+
+\subsection{State-Consistency}
+
+Maintains consistent system state across all components, preventing conflicts that could arise from inconsistent information or conflicting operations.
+
+\subsection{Blackout-Resilience}
+
+Operates independently during communication blackouts with Earth, maintaining mission continuity and safety through autonomous decision-making capabilities.
+
+\section{\textcolor{sectioncolor}{Implementation and Performance}}
+
+\subsection{Rust Implementation Benefits}
+
+The use of Rust for the core autonomy and safety logic provides memory safety guarantees, zero-cost abstractions, and thread-safe concurrency without garbage collection overhead. This ensures reliable operation in resource-constrained lunar environments.
+
+\subsection{FFI Interface}
+
+A Foreign Function Interface (FFI) bridges Rust safety logic with Python ROS 2 nodes, combining Rust's safety guarantees with Python's extensive robotics ecosystem.
+
+\subsection{Performance Characteristics}
+
+The system is optimized for the computational constraints of lunar missions while maintaining real-time responsiveness for critical safety decisions. Decision latency is minimized while preserving thorough safety validation.
+
+\section{\textcolor{sectioncolor}{Testing and Validation}}
+
+Comprehensive testing includes unit tests for individual components, integration tests between Rust and Python systems, safety validation scenarios, state machine transition verification, and end-to-end mission simulations. The system undergoes rigorous validation against realistic lunar mission profiles.
+
+\section{\textcolor{sectioncolor}{Conclusion}}
+
+The GRU Lunar Autonomy System provides a robust, safety-first solution for autonomous lunar ISRU and habitat deployment operations. Its evidence-driven decision making, monotonic state machines, and comprehensive safety validation make it ideally suited for the challenging lunar environment where human oversight is limited by communication delays.
+
+The system's modular architecture, built on proven technologies (Rust for safety-critical components, ROS 2 for robotics integration), ensures reliability while maintaining flexibility for evolving mission requirements. The implementation addresses all key challenges of lunar autonomy while providing the safety guarantees essential for mission success.
+
+With its production-ready architecture and comprehensive safety validation, the system is positioned to enable the next generation of autonomous lunar missions, supporting sustainable lunar presence and preparation for future Mars exploration endeavors.
+
+\end{document}
